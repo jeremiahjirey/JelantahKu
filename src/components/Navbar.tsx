@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
@@ -27,28 +28,29 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-shadow duration-200 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-sm shadow-[0_2px_12px_rgba(40,63,28,0.08)]"
-          : "bg-[var(--cream)]"
-      }`}
+      className={`sticky top-0 z-40 transition-shadow duration-200 ${scrolled
+        ? "bg-white/95 backdrop-blur-sm shadow-[0_2px_12px_rgba(40,63,28,0.08)]"
+        : "bg-[var(--cream)]"
+        }`}
     >
       <div className="container-site flex h-16 items-center justify-between">
         {/* Logo */}
-        {/* TODO: ganti dengan logo resmi dari /public/brand/ */}
         <Link
           href="#beranda"
-          className="flex items-center gap-2 font-heading font-bold text-[22px] text-[var(--deep-green)] leading-none"
+          className="flex items-center gap-2.5 font-heading font-bold text-[22px] text-[var(--deep-green)] leading-none"
           aria-label="JelantahKu — halaman utama"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--sunflower)] text-[var(--deep-green)] text-sm font-bold"
-          >
-            J
-          </span>
-          JelantahKu
+          <Image
+            src="/logo.png"
+            alt="Logo JelantahKu"
+            width={42}
+            height={42}
+            className="h-8 w-8 object-contain"
+            priority
+          />
+          <span>JelantahKu</span>
         </Link>
+
 
         {/* Nav desktop */}
         <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-6">
@@ -87,9 +89,8 @@ export function Navbar() {
       {/* Menu mobile */}
       <div
         id="mobile-menu"
-        className={`md:hidden transition-all duration-200 overflow-hidden ${
-          open ? "max-h-[400px] border-t border-[var(--deep-green-10)]" : "max-h-0"
-        }`}
+        className={`md:hidden transition-all duration-200 overflow-hidden ${open ? "max-h-[400px] border-t border-[var(--deep-green-10)]" : "max-h-0"
+          }`}
         aria-hidden={!open}
       >
         <nav
@@ -118,7 +119,7 @@ export function Navbar() {
 
       {/* WhatsApp floating button */}
       <a
-        href={`https://wa.me/${siteConfig.whatsappNumber}?text=Halo%20JelantahKu%2C%20saya%20ingin%20bertanya%20tentang%20setoran%20minyak%20jelantah.`}
+        href={`https://wa.me/${siteConfig.whatsappNumber}?text=Halo%20%2C%20saya%20ingin%20bertanya%20tentang%20setoran%20minyak%20jelantah.`}
         target="_blank"
         rel="noopener noreferrer"
         className="wa-float"
