@@ -36,7 +36,7 @@ export function CaraKerja() {
   return (
     <section
       id="cara-kerja"
-      className="section-spacing bg-[var(--seafoam-20)]"
+      className="section-spacing bg-[var(--surface)]"
       aria-labelledby="cara-kerja-heading"
     >
       <div className="container-site">
@@ -49,7 +49,7 @@ export function CaraKerja() {
           >
             Empat langkah, semudah itu
           </h2>
-          <p className="text-[var(--deep-green)] opacity-75 text-[16px] lg:text-[18px] max-w-lg mx-auto">
+          <p className="text-[var(--text-muted)] text-[16px] lg:text-[18px] max-w-lg mx-auto">
             Dari kumpulkan sampai dapat poin — prosesnya sederhana dan kami
             yang sebagian besar mengerjakannya.
           </p>
@@ -98,7 +98,7 @@ export function CaraKerja() {
                 <h3 className="font-heading font-semibold text-[var(--deep-green)] text-[20px] mb-3">
                   {l.judul}
                 </h3>
-                <p className="text-[var(--deep-green)] opacity-75 text-[15px] leading-relaxed">
+                <p className="text-[var(--text-muted)] text-[15px] leading-relaxed">
                   {l.deskripsi}
                 </p>
               </div>

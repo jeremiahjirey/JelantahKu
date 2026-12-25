@@ -38,7 +38,7 @@ export function Panduan() {
   return (
     <section
       id="panduan"
-      className="section-spacing bg-[var(--cream)]"
+      className="section-spacing bg-[var(--surface)]"
       aria-labelledby="panduan-heading"
     >
       <div className="container-site">
@@ -51,7 +51,7 @@ export function Panduan() {
           >
             Minyak apa yang kami terima?
           </h2>
-          <p className="text-[var(--deep-green)] opacity-75 text-[16px] lg:text-[18px] max-w-lg mx-auto">
+          <p className="text-[var(--text-muted)] text-[16px] lg:text-[18px] max-w-lg mx-auto">
             Tidak rumit — minyak goreng bekas pakai biasa dari dapur kamu
             hampir pasti masuk kriteria.
           </p>
@@ -67,7 +67,7 @@ export function Panduan() {
                 color="#283F1C"
                 aria-hidden="true"
               />
-              ✅ Diterima
+              Diterima
             </h3>
             <ul className="flex flex-col gap-3" role="list">
               {diterima.map((item) => (
@@ -89,7 +89,7 @@ export function Panduan() {
           <div className="card border-[#B3261E] border-2" style={{ borderColor: "#F5C6C4" }}>
             <h3 className="font-heading font-semibold text-[var(--deep-green)] text-[18px] mb-5 flex items-center gap-2">
               <XCircle size={20} color="#B3261E" aria-hidden="true" />
-              ❌ Tidak Diterima
+              Tidak Diterima
             </h3>
             <ul className="flex flex-col gap-3" role="list">
               {ditolak.map((item) => (
@@ -118,7 +118,7 @@ export function Panduan() {
             {caraMenyiapkan.map((item) => (
               <li key={item.langkah} className="flex items-start gap-4">
                 <span
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--seafoam-20)] text-[var(--deep-green)] text-[13px] font-bold flex-shrink-0 mt-0.5"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--deep-green)] text-[13px] font-bold flex-shrink-0 mt-0.5"
                   aria-hidden="true"
                 >
                   {item.langkah}

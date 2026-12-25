@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
@@ -30,7 +29,7 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 transition-shadow duration-200 ${scrolled
         ? "bg-white/95 backdrop-blur-sm shadow-[0_2px_12px_rgba(40,63,28,0.08)]"
-        : "bg-[var(--cream)]"
+        : "bg-[var(--surface)]"
         }`}
     >
       <div className="container-site flex h-16 items-center justify-between">
@@ -40,14 +39,8 @@ export function Navbar() {
           className="flex items-center gap-2.5 font-heading font-bold text-[22px] text-[var(--deep-green)] leading-none"
           aria-label="JelantahKu — halaman utama"
         >
-          <Image
-            src="/logo.png"
-            alt="Logo JelantahKu"
-            width={42}
-            height={42}
-            className="h-8 w-8 object-contain"
-            priority
-          />
+          {/* TODO: ganti dengan varian logo horizontal/ikon resmi bila tersedia;
+              logo vertikal saat ini dobel dengan teks wordmark pada ukuran navbar. */}
           <span>JelantahKu</span>
         </Link>
 
@@ -58,7 +51,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[15px] font-semibold text-[var(--deep-green)] opacity-80 hover:opacity-100 transition-opacity"
+              className="text-[15px] font-semibold text-[var(--text-muted)] hover:opacity-100 transition-opacity"
             >
               {link.label}
             </a>
@@ -76,7 +69,7 @@ export function Navbar() {
 
         {/* Hamburger mobile */}
         <button
-          className="md:hidden flex h-10 w-10 items-center justify-center rounded-full text-[var(--deep-green)] hover:bg-[var(--deep-green-10)] transition-colors"
+          className="md:hidden flex h-10 w-10 items-center justify-center rounded-full text-[var(--deep-green)] hover:bg-[var(--surface)] transition-colors"
           aria-label={open ? "Tutup menu" : "Buka menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -89,7 +82,7 @@ export function Navbar() {
       {/* Menu mobile */}
       <div
         id="mobile-menu"
-        className={`md:hidden transition-all duration-200 overflow-hidden ${open ? "max-h-[400px] border-t border-[var(--deep-green-10)]" : "max-h-0"
+        className={`md:hidden transition-all duration-200 overflow-hidden ${open ? "max-h-[400px] border-t border-[var(--border)]" : "max-h-0"
           }`}
         aria-hidden={!open}
       >
@@ -102,7 +95,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="rounded-xl px-4 py-3 text-[15px] font-semibold text-[var(--deep-green)] hover:bg-[var(--deep-green-10)] transition-colors"
+              className="rounded-xl px-4 py-3 text-[15px] font-semibold text-[var(--deep-green)] hover:bg-[var(--surface)] transition-colors"
             >
               {link.label}
             </a>

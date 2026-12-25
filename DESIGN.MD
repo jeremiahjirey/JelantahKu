@@ -30,32 +30,35 @@ Palet resmi dari file brand. Jangan menambah warna aksen baru.
 | Token | Nama | Hex | RGB | Peran |
 |---|---|---|---|---|
 | `--deep-green` | Deep Green | `#283F1C` | 40, 63, 28 | Warna utama: teks, heading, footer, section gelap |
-| `--sunflower` | Sunflower | `#FAA61A` | 250, 166, 26 | Aksen utama: tombol CTA, highlight, ikon penting |
+| `--sunflower` | Sunflower | `#FAA51A` | 250, 165, 26 | Aksen utama: tombol CTA, highlight, ikon penting |
 | `--seafoam` | Seafoam | `#68EDCC` | 104, 237, 204 | Aksen sekunder: latar section lembut, badge, ilustrasi |
 | `--white` | White | `#FFFFFF` | 255, 255, 255 | Latar utama dan teks di atas warna gelap |
 
-> Catatan: file brand menulis Sunflower sebagai `#FAA51A`, tetapi nilai RGB-nya (250, 166, 26) setara `#FAA61A`. Pakai `#FAA61A`. Perbedaannya tidak terlihat.
+> Catatan: file brand menulis Sunflower sebagai `#FAA51A` tetapi RGB-nya (250, 166, 26) setara `#FAA61A`. Landing page memakai `#FAA51A` agar persis sama dengan token mockup mobile dan dashboard admin JelantahKu.
 
 ### Turunan yang diperbolehkan (tint/shade dari palet di atas saja)
 ```css
 :root {
   --deep-green: #283F1C;
   --deep-green-90: #3A5530;      /* hover/kartu di atas deep-green */
-  --deep-green-10: #E9EEE6;      /* garis tipis, border */
-  --sunflower: #FAA61A;
+  --deep-green-10: #E9EEE6;      /* tint lembut */
+  --sunflower: #FAA51A;
   --sunflower-hover: #E8940A;
-  --sunflower-15: #FEF1D9;       /* latar lembut aksen */
+  --sunflower-15: #FEF1D9;       /* latar lembut aksen kecil */
   --seafoam: #68EDCC;
-  --seafoam-20: #DCFAF2;         /* latar section lembut */
-  --white: #FFFFFF;
-  --cream: #FFFCF5;              /* latar halaman: putih hangat */
+  --seafoam-20: #DCFAF2;         /* badge/ikon kecil, bukan latar section besar */
+  --white: #FFFFFF;              /* latar halaman utama */
+  --surface: #F4F6F3;            /* latar section bergantian, sama dengan dashboard */
+  --border: #D5DCD1;             /* garis kartu/input, sama dengan dashboard */
+  --text-muted: #55664D;         /* teks sekunder, sama dengan dashboard */
+  --danger: #B3261E;             /* galat/ditolak */
 }
 ```
 
 ### Aturan penggunaan
-- Proporsi kira-kira: putih/cream 60%, Deep Green 25%, Seafoam 10%, Sunflower 5%. Sunflower itu langka supaya CTA menonjol.
+- Proporsi kira-kira: putih/surface 60%, Deep Green 25%, Seafoam 10%, Sunflower 5%. Sunflower itu langka supaya CTA menonjol.
 - **Satu CTA Sunflower utama per layar.**
-- Latar section bergantian: cream → seafoam-20 → putih → deep-green (section gelap sekali atau dua kali saja).
+- Latar section bergantian: putih → surface → putih → deep-green (section gelap sekali atau dua kali saja, plus footer). Cream dan Seafoam muda tidak lagi jadi latar section besar agar selaras mockup/dashboard.
 
 ### Kontras (sudah dihitung, patuhi)
 | Kombinasi | Rasio | Boleh? |
@@ -78,13 +81,13 @@ Aset logo disediakan tim (file di `/public/brand/`). Jangan menggambar ulang ata
 
 | Latar | Versi logo |
 |---|---|
-| Putih / cream / Seafoam | Logo **Deep Green** (horizontal) |
+| Putih / surface / Seafoam | Logo **Deep Green** (horizontal) |
 | Deep Green | Logo **Sunflower** (vertikal atau horizontal) |
 | Sunflower | Logo **Deep Green** |
 | Hitam/gelap netral | Logo putih atau Sunflower |
 
-- Navbar: logo horizontal, tinggi 32–40px.
-- Footer: logo vertikal atau horizontal versi terang di atas Deep Green.
+- Navbar: logo horizontal, tinggi 32–40px. Selama varian horizontal/ikon belum ada di repo, navbar memakai teks wordmark "JelantahKu" saja (logo vertikal + teks terlihat dobel pada ukuran kecil) dengan komentar TODO di `Navbar.tsx`.
+- Footer: logo resmi apa adanya dalam kartu putih di atas Deep Green, sampai varian terang tersedia.
 - Ruang bebas: minimal setara tinggi huruf "J" di sekeliling logo.
 - Favicon: ikon tetes dari logo, versi Sunflower di atas Deep Green.
 - Jika file logo belum ada di repo, pakai placeholder teks "JelantahKu" dan beri komentar `TODO: ganti dengan logo resmi`.
@@ -98,8 +101,7 @@ Logo berbentuk **tetes minyak yang menyatu dengan sosok/daun**. Gunakan bentuk t
 
 Font dari Google Fonts, dimuat lewat `next/font` (tanpa layout shift).
 
-- **Heading**: **Outfit** (600, 700). Geometris-bulat, selaras dengan wordmark logo.
-- **Body & UI**: **Plus Jakarta Sans** (400, 500, 600, 700). Terbaca baik di layar HP dan ramah untuk teks Indonesia.
+- **Heading, body & UI**: **Plus Jakarta Sans** (400, 500, 600, 700) untuk semuanya, sama dengan mockup mobile dan dashboard admin. Terbaca baik di layar HP dan ramah untuk teks Indonesia.
 
 ### Skala (mobile → desktop)
 | Peran | Mobile | Desktop | Weight | Line-height |
@@ -123,9 +125,9 @@ Font dari Google Fonts, dimuat lewat `next/font` (tanpa layout shift).
 - Container maksimum 1160px, gutter samping 20px (mobile) / 32px (desktop).
 - Jarak vertikal antar section: 72px (mobile) / 120px (desktop).
 - Grid 4pt: gunakan kelipatan 4/8/16/24/32/48/72/120.
-- Radius: kartu 24px, tombol pill penuh (999px), input 14px, gambar 28px.
+- Radius: kartu 12px, tombol 12px, input 12px, gambar 12px, sama dengan dashboard/mobile. Badge kecil tetap pill penuh.
 - Bayangan lembut saja: `0 8px 30px rgba(40,63,28,0.08)`. Tanpa bayangan hitam pekat.
-- Navbar sticky, latar putih/cream dengan blur halus; tombol CTA kecil di kanan.
+- Navbar sticky, latar putih/surface dengan blur halus; tombol CTA kecil di kanan.
 - **Tombol WhatsApp mengambang** di kanan bawah (mobile dan desktop), Deep Green dengan ikon putih, tidak menutupi form.
 
 ---
@@ -133,16 +135,16 @@ Font dari Google Fonts, dimuat lewat `next/font` (tanpa layout shift).
 ## 6. Komponen
 
 ### Tombol
-- **Primer**: latar Sunflower, teks Deep Green, pill, tinggi 52px, hover `--sunflower-hover` + naik 2px.
+- **Primer**: latar Sunflower, teks Deep Green, radius 12px, tinggi 52px, hover `--sunflower-hover` + naik 2px.
 - **Sekunder**: outline 2px Deep Green, teks Deep Green; hover isi Deep Green, teks putih.
 - **Di atas section gelap**: primer tetap Sunflower; sekunder outline putih.
 - Fokus keyboard: ring 3px Seafoam dengan offset 2px (di latar gelap) atau Deep Green (di latar terang).
 
 ### Kartu
-Latar putih (atau Deep Green-90 di section gelap), radius 24px, padding 24–32px, border 1px `--deep-green-10`. Ikon dalam lingkaran Seafoam-20 atau Sunflower-15.
+Latar putih (atau Deep Green-90 di section gelap), radius 12px, padding 24–32px, border 1px `--border`. Ikon dalam kotak radius 12px Seafoam-20 atau Sunflower-15.
 
 ### Input form
-Tinggi 52px, radius 14px, border 1.5px Deep Green-10, fokus border Deep Green + ring Seafoam. Label selalu terlihat di atas input (jangan hanya placeholder). Pesan galat berwarna merah gelap `#B3261E` dengan ikon, bukan hanya warna.
+Tinggi 52px, radius 12px, border 1.5px `--border`, fokus border Deep Green + ring Seafoam. Label selalu terlihat di atas input (jangan hanya placeholder). Pesan galat berwarna merah gelap `#B3261E` dengan ikon, bukan hanya warna.
 
 ### Badge
 Pill kecil, latar Seafoam-20, teks Deep Green, 14px/600. Contoh: "Wilayah Semarang".
@@ -161,13 +163,13 @@ Gaya outline 2px, sudut membulat (Lucide). Warna Deep Green; aksen Sunflower han
 Urutan section. ID anchor dalam kurung.
 
 1. **Navbar** — logo, tautan: Cara Kerja · Poin · UMKM · Panduan · FAQ, tombol "Jadwalkan Jemput".
-2. **Hero** (`#beranda`) — H1, subjudul, dua CTA (primer "Jadwalkan Jemput", sekunder "Lihat Cara Kerja"), badge "Melayani Semarang", visual tetes/botol.
+2. **Hero** (`#beranda`) — H1, subjudul, dua CTA (primer "Jadwalkan Jemput", sekunder "Lihat Cara Kerja"), badge "Melayani Semarang", pratinjau produk bergaya mockup/dashboard (panel Deep Green berisi kartu status; nilai placeholder "—" sampai skema poin dikonfirmasi, tanpa angka contoh).
 3. **Masalah singkat** — 2–3 kalimat: jelantah dibuang ke saluran air mencemari lingkungan, atau dipakai berulang dan membahayakan kesehatan. Solusi: setorkan ke JelantahKu.
 4. **Cara Kerja** (`#cara-kerja`) — 4 langkah: Kumpulkan → Jadwalkan jemput/antar → Minyak ditimbang → Poin masuk ke saldo.
 5. **Poin & Saldo** (`#poin`) — penjelasan skema poin, contoh perhitungan (`[ISI: 1 liter = X poin]`), apa yang bisa ditukar (`[ISI]`). Tampilkan sebagai kartu dan tabel kecil.
 6. **Untuk Rumah Tangga** — manfaat, jumlah minimal setoran `[ISI]`, cara menyiapkan.
 7. **Untuk UMKM** (`#umkm`) — manfaat: jadwal jemput rutin, bukti setoran, pencatatan volume, kemungkinan harga khusus `[ISI]`. Section Deep Green. CTA "Daftarkan Usaha Anda".
-8. **Panduan Kualitas** (`#panduan`) — dua kolom: ✅ Diterima / ❌ Ditolak; cara menyaring dan menyimpan.
+8. **Panduan Kualitas** (`#panduan`) — dua kolom: Diterima / Tidak Diterima (ikon Lucide, bukan emoji); cara menyaring dan menyimpan.
 9. **Perjalanan Minyak** — alur sederhana: rumah/UMKM → JelantahKu → mitra industri → energi terbarukan. Jangan sebut nama perusahaan sebelum ada izin.
 10. **Dampak** — counter liter terkumpul. Awalnya tampilkan "Segera dimulai" atau angka nyata dari tim; jangan angka rekaan.
 11. **Tentang Kami** (`#tentang`) — cerita singkat, foto tim, misi.
@@ -240,7 +242,7 @@ Jawaban yang belum pasti ditandai `[ISI]`. Jangan mengarang kebijakan.
 - `lang="id"`.
 - Title: `JelantahKu — Setor Minyak Jelantah, Dapat Saldo | Semarang`
 - Description: `Jual minyak jelantah dari rumah atau usaha di Semarang. Dijemput, ditimbang, dan dapat poin yang bisa ditukar. One Drop, One Change.`
-- Open Graph + Twitter card dengan gambar 1200×630 berlatar Deep Green dan logo Sunflower.
+- Open Graph + Twitter card dengan gambar 1200×630 berlatar Deep Green dan logo Sunflower. TODO: berkas `public/og-image.png` yang dirujuk `siteConfig.ogImage` belum ada di repo; buat asetnya sebelum rilis.
 - JSON-LD `LocalBusiness` (nama, wilayah layanan Semarang, kontak).
 - Kata kunci alami di teks: "jual minyak jelantah Semarang", "setor jelantah", "pengepul minyak jelantah".
 - `sitemap.xml` dan `robots.txt`.
