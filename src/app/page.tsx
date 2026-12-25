@@ -5,7 +5,9 @@ import { Poin } from "@/components/Poin";
 import { UntukUMKM } from "@/components/UntukUMKM";
 import { Panduan } from "@/components/Panduan";
 import { Tentang } from "@/components/Tentang";
-import { FormDaftar } from "@/components/FormDaftar";
+import { Daftar } from "@/components/Daftar";
+import { Faq } from "@/components/Faq";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -18,8 +20,10 @@ export default function Home() {
         <UntukUMKM />
         <Panduan />
         <Tentang />
-        <FormDaftar />
+        <Daftar />
+        <Faq />
       </main>
+      <Footer />
     </>
   );
 }

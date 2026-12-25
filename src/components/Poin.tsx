@@ -31,7 +31,7 @@ export function Poin() {
           >
             Minyakmu punya nilai
           </h2>
-          <p className="text-[var(--deep-green)] opacity-75 text-[16px] lg:text-[18px] max-w-lg mx-auto">
+          <p className="text-[var(--text-muted)] text-[16px] lg:text-[18px] max-w-lg mx-auto">
             Setiap liter jelantah yang kamu setorkan diubah menjadi poin di
             saldo digitalmu.
           </p>
@@ -51,17 +51,17 @@ export function Poin() {
                     Cara Hitung Poin
                   </h3>
                   {rate ? (
-                    <p className="text-[var(--deep-green)] opacity-80 text-[15px] leading-relaxed">
+                    <p className="text-[var(--text-muted)] text-[15px] leading-relaxed">
                       <strong>{rate} poin</strong> untuk setiap liter jelantah
                       yang diterima.
                     </p>
                   ) : (
-                    <p className="text-[var(--deep-green)] opacity-70 text-[15px]">
+                    <p className="text-[var(--text-muted)] text-[15px]">
                       Tarif poin segera diumumkan.{" "}
                       <span className="text-xs font-semibold">[ISI: 1 liter = X poin]</span>
                     </p>
                   )}
-                  <p className="text-[var(--deep-green)] opacity-70 text-[14px] mt-2">
+                  <p className="text-[var(--text-muted)] text-[14px] mt-2">
                     Minimal setoran:{" "}
                     {minLiters ? (
                       <strong>{minLiters} liter</strong>
@@ -84,11 +84,11 @@ export function Poin() {
                     Bisa Ditukar Dengan
                   </h3>
                   {redemption ? (
-                    <p className="text-[var(--deep-green)] opacity-80 text-[15px]">
+                    <p className="text-[var(--text-muted)] text-[15px]">
                       {redemption}
                     </p>
                   ) : (
-                    <p className="text-[var(--deep-green)] opacity-70 text-[15px]">
+                    <p className="text-[var(--text-muted)] text-[15px]">
                       Detail penukaran segera diumumkan.{" "}
                       <span className="text-xs font-semibold">
                         [ISI: pulsa, e-wallet, belanja mitra, dll.]
@@ -101,7 +101,7 @@ export function Poin() {
 
             {/* Catatan transparansi */}
             <div
-              className="flex gap-3 p-4 rounded-2xl bg-[var(--sunflower-15)] border border-[var(--sunflower)] border-opacity-30"
+              className="flex gap-3 p-4 rounded-xl bg-[var(--sunflower-15)] border border-[var(--sunflower)] border-opacity-30"
               role="note"
               aria-label="Informasi transparansi poin"
             >
@@ -119,7 +119,7 @@ export function Poin() {
             <h3 className="font-heading font-semibold text-[var(--deep-green)] text-[18px] mb-4">
               Perkiraan Poin per Setoran
             </h3>
-            <div className="overflow-hidden rounded-2xl border border-[var(--deep-green-10)] shadow-[var(--shadow-card)]">
+            <div className="overflow-hidden rounded-xl border border-[var(--border)] shadow-[var(--shadow-card)]">
               <table className="table-brand">
                 <caption className="sr-only">
                   Tabel perkiraan poin berdasarkan volume setoran

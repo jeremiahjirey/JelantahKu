@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-outfit",
-  display: "swap",
-});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -18,6 +11,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: "JelantahKu — Setor Minyak Jelantah, Dapat Saldo | Semarang",
   description:
     "Jual minyak jelantah dari rumah atau usaha di Semarang. Dijemput, ditimbang, dan dapat poin yang bisa ditukar. One Drop, One Change.",
@@ -66,7 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${outfit.variable} ${plusJakartaSans.variable}`}
+      className={plusJakartaSans.variable}
     >
       <head>
         <script
@@ -96,7 +90,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-cream text-deep-green antialiased">
+      <body className="min-h-screen bg-white text-deep-green antialiased">
         {children}
       </body>
     </html>

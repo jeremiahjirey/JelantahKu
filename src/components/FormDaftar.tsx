@@ -142,7 +142,7 @@ export function FormDaftar() {
         <h3 className="font-heading font-bold text-[var(--deep-green)] text-[22px] mb-3">
           Pendaftaran diterima!
         </h3>
-        <p className="text-[var(--deep-green)] opacity-75 text-[16px] leading-relaxed mb-8 max-w-sm mx-auto">
+        <p className="text-[var(--text-muted)] text-[16px] leading-relaxed mb-8 max-w-sm mx-auto">
           Terima kasih, <strong>{formData.nama}</strong>! Kami akan segera
           menghubungi kamu di nomor WhatsApp yang didaftarkan.
         </p>
@@ -391,12 +391,12 @@ export function FormDaftar() {
         {/* Error global */}
         {status === "error" && errorMsg && (
           <div
-            className="md:col-span-2 flex items-center gap-3 p-4 rounded-2xl bg-[#FFF0F0] border border-[#F5C6C4]"
+            className="md:col-span-2 flex items-center gap-3 p-4 rounded-xl bg-[var(--sunflower-15)] border border-[var(--danger)]"
             role="alert"
             aria-live="assertive"
           >
-            <AlertCircle size={18} color="#B3261E" aria-hidden="true" />
-            <p className="text-[#B3261E] text-[14px] font-medium">{errorMsg}</p>
+            <AlertCircle size={18} color="var(--danger)" aria-hidden="true" />
+            <p className="text-[var(--danger)] text-[14px] font-medium">{errorMsg}</p>
           </div>
         )}
 
